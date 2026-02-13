@@ -1,0 +1,149 @@
+<h1>users#show</h1>
+<% if @user.image.attached? %>
+    <%= image_tag  @user.image, size: '50x50'%>
+<% end %>
+<p>名前 : <%= @user.name %></p>
+<p>メールアドレス : <%= @user.email %></p>
+<p>プロフィール : <%= @user.profile %></p>
+
+<% if current_user.id == @user.id %>
+    <%= link_to "編集する", edit_user_registration_path %>
+<% end %>
+
+
+<p>ユーザーの投稿一覧</p>
+<% Tweet::PREFECTURES.each do |name, id| %>
+    <% pref_tweets = @user.tweets.where(category: id) %>
+        <% if pref_tweets.any? %>
+            <div class="prefecture-section">
+                <h3 class="pref-title" style="border-left: 5px solid orange; padding-left: 10px;">
+                    <%= name %> の投稿
+                </h3>
+            <div class="tweets-container">
+                <% pref_tweets.each do |t| %>
+                    <div class="tweet-card">
+                        <% if t.image.attached? %>
+                            <%= image_tag t.image, size: '230x180' %>
+                        <% end %>
+                        <div class="tweet-footer">
+                            <%= link_to "詳細へ", tweet_path(t.id) %>
+                        </div>
+                    </div>
+                <% end %>
+            </div>
+            </div>
+        <% end %>
+    <% end %>
+
+<h2>ユーザーがいいねした投稿検索</h2>
+
+<div class ="search-container">
+  <div class ="field">
+    <%= form_tag({controller:"tweets",action:"liked_search"}, method: :get) do %>
+      <%= text_field_tag :search %>
+      <%= hidden_field_tag :user_id, @user.id %>
+      <%= hidden_field_tag :only_liked, "true" %>
+      <%= submit_tag '検索する'  %>
+    <% end %>
+  </div>
+</div>
+
+
+<p>いいねした投稿を分類</p>
+<p>北海道</p>
+<%= link_to "北海道の一覧", tweet_liked_matome_path(user_id: @user.id, category: 1) %>
+
+<p>東北</p>
+<%= link_to "青森県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 2) %>
+<%= link_to "岩手県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 3) %>
+<%= link_to "宮城県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 4) %>
+<%= link_to "秋田県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 5) %>
+<%= link_to "山形県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 6) %>
+<%= link_to "福島県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 7) %>
+
+<p>関東</p>
+<%= link_to "茨城県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 8) %>
+<%= link_to "栃木県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 9) %>
+<%= link_to "群馬県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 10) %>
+<%= link_to "埼玉県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 11) %>
+<%= link_to "千葉県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 12) %>
+<%= link_to "東京都の一覧", tweet_liked_matome_path(user_id: @user.id, category: 13) %>
+<%= link_to "神奈川県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 14) %>
+
+<p>中部</p>
+<%= link_to "新潟県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 15) %>
+<%= link_to "富山県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 16) %>
+<%= link_to "石川県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 17) %>
+<%= link_to "福井県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 18) %>
+<%= link_to "山梨県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 19) %>
+<%= link_to "長野県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 20) %>
+<%= link_to "岐阜県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 21) %>
+<%= link_to "静岡県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 22) %>
+<%= link_to "愛知県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 23) %>
+
+<p>近畿</p>
+<%= link_to "三重県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 24) %>
+<%= link_to "滋賀県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 25) %>
+<%= link_to "京都府の一覧", tweet_liked_matome_path(user_id: @user.id, category: 26) %>
+<%= link_to "大阪府の一覧", tweet_liked_matome_path(user_id: @user.id, category: 27) %>
+<%= link_to "兵庫県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 28) %>
+<%= link_to "奈良県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 29) %>
+<%= link_to "和歌山県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 30) %>
+
+<p>中国・四国</p>
+<%= link_to "鳥取県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 31) %>
+<%= link_to "島根県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 32) %>
+<%= link_to "岡山県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 33) %>
+<%= link_to "広島県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 34) %>
+<%= link_to "山口県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 35) %>
+<%= link_to "徳島県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 36) %>
+<%= link_to "香川県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 37) %>
+<%= link_to "愛媛県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 38) %>
+<%= link_to "高知県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 39) %>
+
+<p>九州・沖縄</p>
+<%= link_to "福岡県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 40) %>
+<%= link_to "佐賀県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 41) %>
+<%= link_to "長崎県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 42) %>
+<%= link_to "熊本県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 43) %>
+<%= link_to "大分県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 44) %>
+<%= link_to "宮崎県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 45) %>
+<%= link_to "鹿児島県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 46) %>
+<%= link_to "沖縄県の一覧", tweet_liked_matome_path(user_id: @user.id, category: 47) %>
+
+
+<h2>ユーザーがいいねした投稿一覧</h2>
+
+<div class="tweets-container">
+<% @user.liked_tweets.each do |t| %>
+
+    <div class="tweet">
+      <% if t.image.attached? %>
+        <%= image_tag t.image, size: '250x200'%>
+      <% end %>
+      <% if t.user.image.attached? %>
+        <%= image_tag  t.user.image, size: '50x50'%>
+      <% end %>
+      <%= link_to t.user.name, user_path(t.user.id) %>
+      <%= t.title %>
+      
+
+      <% if user_signed_in? %>
+        <% if current_user.already_liked?(t) %>
+          <%= link_to tweet_like_path(id: t.id, tweet_id: t.id), data: { turbo_method: :delete } do %>
+            <i class="fas fa-heart"></i><%= t.likes.count %>
+          <% end %>
+        <% else %>
+          <%= link_to tweet_likes_path(id: t.id, tweet_id: t.id), data: { turbo_method: :post }  do %>
+            <i class="far fa-heart"></i><%= t.likes.count %>
+          <% end %>
+        <% end %>
+      <% else %>
+        <i class="far fa-heart"></i><%= t.likes.count %>
+      <% end %>
+
+      <%= link_to "詳細へ", tweet_path(t.id) %> 
+
+    </div>
+  <% end %>
+</div>
