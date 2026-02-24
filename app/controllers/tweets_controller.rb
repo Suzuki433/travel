@@ -15,7 +15,7 @@ class TweetsController < ApplicationController
         tweet.user_id = current_user.id
 
         if tweet.save!
-            redirect_to :action => "index"
+            redirect_to user_path(current_user)
         else
             redirect_to :action => "new"
         end
@@ -66,6 +66,11 @@ class TweetsController < ApplicationController
         @todouhuken = params[:category]
         @user = User.find(params[:user_id])
         @tweets = @user.liked_tweets.where(category: @todouhuken)
+    end
+
+    def user_like
+        @user = current_user 
+        @tweets = @user.tweets.where(category: @todouhuken)
     end
 
     private

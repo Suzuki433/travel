@@ -1,38 +1,87 @@
-<h1>自分の題名</h1>
-<h3>詳細</h3>
-<div class="tweet">
-    <%= link_to @tweet.user.name, user_path(@tweet.user.id) %>
-    <p><%= @tweet.title %></p>
-    <% if @tweet.image.attached? %>
-        <%= image_tag @tweet.image, size: '250x200'%>
-    <% end %>
-    <p><%= @tweet.body %></p>
-    <p><%= @tweet.created_at %></p>
+<%= stylesheet_link_tag 'tweets_show', :media => "all" %>
 
-    <% if user_signed_in? %>
-        <% if current_user.already_liked?(@tweet) %>
-            <%= link_to tweet_like_path(id: @tweet.id, tweet_id: @tweet.id), data: { turbo_method: :delete } do %>
-                <i class="fas fa-heart"></i><%= @tweet.likes.count %>
-            <% end %>
-        <% else %>
-            <%= link_to tweet_likes_path(id: @tweet.id, tweet_id: @tweet.id), data: { turbo_method: :post }  do %>
-                <i class="far fa-heart"></i><%= @tweet.likes.count %>
-            <% end %>
+<div class="show-container">
+<div class="show-flex-wrapper">
+
+<div class="show-left-column">
+    <div class="show-image">
+        <% if @tweet.image.attached? %>
+            <%= image_tag @tweet.image, size: '250x200'%>
         <% end %>
-    <% else %>
-        <i class="far fa-heart"></i><%= @tweet.likes.count %>
-    <% end %>
-
-    <% if user_signed_in? && current_user.id == @tweet.user_id %>
-        <%= link_to "編集する", edit_tweet_path(@tweet.id) %>
-        <%= link_to "削除する", tweet_path(@tweet.id), method: :delete %>
-    <% end %> 
+    </div>
 </div>
 
+<div class="show-right-column">
+    <div class="show-title">
+        <%= @tweet.title %>
+    </div>
 
-<h2>いいねしたユーザー</h2>
-<% @tweet.liked_users.each do |user| %>
-    <li><%= user.name %></li>
-<% end %>
+    <div class="show-category">
+        <i class="fas fa-map-marker-alt"></i> <%# マップピンのアイコン（Font Awesome使用時） %></i>
+        <%= link_to Tweet.prefecture_name(@tweet.category), tweet_matome_path(@tweet.category) %>
+    </div>
 
-<%= link_to "投稿一覧に戻る", tweets_path %>
+    <div class="show-user">
+        <div class="show-user-image">
+            <% if @tweet.user.image.attached? %>
+                <%= link_to user_path(@tweet.user.id) do %>
+                    <%= image_tag  @tweet.user.image, size: '50x50', class:"logo-image"%>
+                <% end %>
+            <% end %>
+        </div>
+        <div class="show-user-name">
+            <%= link_to @tweet.user.name, user_path(@tweet.user.id) %>
+        </div>
+    </div>
+
+    <div class="show-time">
+        <%= @tweet.created_at %>
+    </div>
+
+    <div class="show-body">
+        <%= @tweet.body %>
+    </div>
+
+    <div class="show-edit">
+        <% if user_signed_in? && current_user.id == @tweet.user_id %>
+            <%= link_to "編集する", edit_tweet_path(@tweet.id) %>
+            <%= link_to "削除する", tweet_path(@tweet.id), data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？" } %>
+        <% end %> 
+    </div>
+
+    <div class="show-action">
+            <div class="like-action">
+            <% if user_signed_in? %>
+                <% if current_user.already_liked?(@tweet) %>
+                    <%= link_to tweet_like_path(id: @tweet.id, tweet_id: @tweet.id), data: { turbo_method: :delete } do %>
+                        <i class="fas fa-heart"></i><%= @tweet.likes.count %>
+                    <% end %>
+                <% else %>
+                    <%= link_to tweet_likes_path(id: @tweet.id, tweet_id: @tweet.id), data: { turbo_method: :post }  do %>
+                        <i class="far fa-heart"></i><%= @tweet.likes.count %>
+                    <% end %>
+                <% end %>
+            <% else %>
+                <i class="far fa-heart"></i><%= @tweet.likes.count %>
+            <% end %>
+            </div>
+            <div class="liked-user">
+                <% @tweet.liked_users.each do |user| %>
+                    <div class="show-user">
+                        <div class="show-user-image">
+                            <% if user.image.attached? %>
+                                <%= link_to user_path(user.id) do %>
+                                    <%= image_tag  user.image, size: '50x50', class:"logo-image"%>
+                                <% end %>
+                            <% end %>
+                        </div>
+                        <div class="show-user-name">
+                            <%= link_to user.name, user_path(user.id) %>
+                        </div>
+                    </div>
+                <% end %>
+            </div>
+    </div>
+</div>
+</div>
+</div>

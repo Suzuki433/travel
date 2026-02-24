@@ -1,26 +1,61 @@
-<h1>自分の題名</h1>
-
-<h3>投稿を検索</h3>
-<%= form_tag({controller:"tweets",action:"search"}, method: :get) do %>
-    <%= text_field_tag :search %>
-    <%= submit_tag '検索する'  %>
-<% end %>
-
-<h3>検索結果</h3>
-<p><strong>「<%= @search %>」</strong></p>
-
-
-<div class="tweets-container">
-    <% @tweets.each do |t| %>
-        <div class="tweet">
-            <%= t.user.email %>
-            <%= t.title %>
-            <%= t.created_at %>
-            <%= link_to "詳細へ", tweet_path(t.id) %>
-            <%= link_to "編集する", edit_tweet_path(t.id) %>
-            <%= button_to "削除する", tweet_path(t.id), method: :delete %> 
-        </div>
+<div class="search-section">
+    <%= form_tag({controller:"tweets",action:"search"}, method: :get, class:"search-form") do %>
+        <%= text_field_tag :search, params[:search], placeholder: "投稿を検索", class: "search-input" %>
+        <%= button_tag type: 'submit', class: "search-btn" do %>
+            <i class="fa-solid fa-magnifying-glass"></i>
+        <% end %>
     <% end %>
 </div>
 
-<%= link_to "一覧に戻る", tweets_path %>
+
+<div class="tweets-container">
+  <% @tweets.each do |t| %>
+
+    <div class="tweet-card">
+      <%= link_to "", tweet_path(t.id), class: "card-overlay-link" %>
+      <div class="tweet-image">
+        <% if t.image.attached? %>
+          <%= image_tag t.image, size: '250x200'%>
+        <% end %>
+      </div>
+
+      <div class="tweet-title">
+        <%= t.title %>
+      </div>
+
+      <div class="tweet-category">
+        <i class="fas fa-map-marker-alt"></i> <%# マップピンのアイコン（Font Awesome使用時） %></i>
+        <%= link_to Tweet.prefecture_name(t.category), tweet_matome_path(t.category) %>
+      </div>
+
+      <div class="tweet-user">
+        <div class="tweet-user-image">
+          <% if t.user.image.attached? %>
+            <%= link_to user_path(t.user.id) do %>
+              <%= image_tag  t.user.image, size: '50x50', class:"logo-image"%>
+            <% end %>
+          <% end %>
+        </div>
+        <div class="tweet-user-name">
+          <%= link_to t.user.name, user_path(t.user.id) %>
+        </div>
+      </div>
+      
+      <div class="tweet-action">
+          <% if user_signed_in? %>
+            <% if current_user.already_liked?(t) %>
+              <%= link_to tweet_like_path(id: t.id, tweet_id: t.id), data: { turbo_method: :delete } do %>
+                <i class="fas fa-heart"></i><%= t.likes.count %>
+              <% end %>
+            <% else %>
+              <%= link_to tweet_likes_path(id: t.id, tweet_id: t.id), data: { turbo_method: :post }  do %>
+                <i class="far fa-heart"></i><%= t.likes.count %>
+              <% end %>
+            <% end %>
+          <% else %>
+            <i class="far fa-heart"></i><%= t.likes.count %>
+          <% end %>
+      </div>
+    </div> 
+  <% end %>
+</div>

@@ -13,9 +13,15 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
 
+
+  devise_scope :user do
+    get '/users/sign_out' => 'devise/sessions#destroy'
+  end
+
   resources :users, only: [:show]
   get "tweets/liked_search" => "tweets#liked_search", as: :liked_search_tweets
   
+  get "tweets/user_like" => "tweets#user_like", as: :user_like_tweets
 
   get "tweets/search" => "tweets#search", as: :search_tweets
 

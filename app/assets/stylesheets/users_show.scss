@@ -1,0 +1,169 @@
+/* 1. 3つの要素を強制的に一列にする設定 */
+
+.my-info {
+    margin: 20px;
+}
+
+.my-header {
+  display: flex !important; /* 他のスタイルに負けないよう一時的に!important */
+  flex-direction: row;      /* 明示的に「横」を指定 */
+  align-items: center;      /* 上下中央揃え */
+  gap: 20px;                /* 要素間のスキマ */
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+/* 2. アイコンを丸くする（クラス名を user-icon に統一） */
+.user-icon, .no-image-icon {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #eee;
+  display: block;
+  flex-shrink: 0;           /* 画像が横に潰れるのを防ぐ */
+}
+
+/* 3. 名前の設定 */
+.my-name {
+  flex-shrink: 0;           /* 名前が横に潰れるのを防ぐ */
+}
+
+.my-name a {
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-decoration: none;
+  color: #333;
+  white-space: nowrap;      /* 名前を改行させない */
+}
+
+/* 4. プロフィールのグレーの箱（右端まで伸ばす） */
+.my-profile {
+  padding: 15px 25px;
+  display: flex;
+  align-items: center;
+}
+
+/* 5. 編集リンク */
+.my-only {
+    display: flex;
+    justify-content: flex-start;
+    gap: 20px;
+    padding-bottom: 10px;
+    color: #888888;
+    margin-top: 40px;   
+    font-size: 0.9rem;
+}
+
+
+.my-only a {
+    color: inherit;
+    text-decoration: none ;
+}
+
+.my-only a:hover{
+    color: #000000 ;
+    text-decoration: underline ;
+}
+
+
+
+.go-map {
+    position: relative; /* 子要素のabsoluteの基準になる */
+    width: 100%;
+    margin: 0 auto;
+}
+
+.base-map {
+    /* 左右の余白を auto にして中央寄せ */
+    margin: 40px auto; 
+    display: block;
+    width: 100%;
+    max-width: 900px; /* 少し小さくすると余白ができて綺麗です */
+    background-color: transparent;/* 透明 */
+    border-radius: 15px;      /* 角を丸くしてカード風に */
+    opacity: 0.5; /* 地図を少し薄くすると写真が映えます */
+}
+
+.base-map img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 0;
+    border-radius: 10px; 
+}
+
+.prefecture-section {
+    position: absolute;
+    width: 20px;  /* 写真の幅 */
+    height: 20px; /* 写真の高さ */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+
+.prefecture-section:hover {
+    transform: scale(1.1); /* ホバーで拡大 */
+    z-index: 100;
+}
+
+.pin-image{
+width: 100%;
+  height: 100%;
+  object-fit: cover; /* 比率を保ったまま、20x20の枠を隙間なく埋める */
+  display: block;
+}
+
+/* 各都道府県の座標指定（例） */
+/* 地図画像に合わせて数値を微調整してください */
+.pref-1  { top: 16%; left: 60.5%; } /* 北海道 */
+.pref-2  { top: 32%; left: 56.5%; } /* 青森 */
+.pref-3  { top: 39%; left: 57.7%; } /* 岩手 */
+.pref-4  { top: 47%; left: 57%; } /* 宮城 */
+.pref-5  { top: 38%; left: 55.5%; } /* 秋田 */
+.pref-6  { top: 46.5%; left: 55%; } /* 山形 */
+.pref-7  { top: 52.7%; left: 55.7%; } /* 福島 */
+.pref-8  { top: 60%; left: 56%; } /* 茨城 */
+.pref-9  { top: 57.4%; left: 54.6%; } /* 栃木 */
+.pref-10 { top: 58.1%; left: 53%; } /* 群馬 */
+.pref-11 { top: 61.4%; left: 53.2%; } /* 埼玉 */
+.pref-12 { top: 64%; left: 55.7%; } /* 千葉 */
+
+.pref-14 { top: 65.5%; left: 53.8%; } /* 神奈川 */
+.pref-15 { top: 53%; left: 53%; } /* 新潟 */
+.pref-16 { top: 57%; left: 49.5%; } /* 富山 */
+.pref-17 { top: 55%; left: 48.5%; } /* 石川 */
+.pref-18 { top: 61.4%; left: 47%; } /* 福井 */
+.pref-19 { top: 63.5%; left: 52.2%; } /* 山梨 */
+.pref-20 { top: 60.5%; left: 51.1%; } /* 長野 */
+.pref-21 { top: 62.5%; left: 49%; } /* 岐阜 */
+.pref-22 { top: 68%; left: 51.5%; } /* 静岡 */
+.pref-23 { top: 67.3%; left: 49.4%; } /* 愛知 */
+.pref-24 { top: 69.5%; left: 47.9%; } /* 三重 */
+.pref-25 { top: 65.8%; left: 47%; } /* 滋賀 */
+
+.pref-28 { top: 66.5%; left: 44.5%; } /* 兵庫 */
+.pref-29 { top: 69%; left: 45.4%; } /* 奈良 */
+.pref-30 { top: 73%; left: 45.7%; } /* 和歌山 */
+.pref-31 { top: 64.5%; left: 42.8%; } /* 鳥取 */
+.pref-32 { top: 67%; left: 39.7%; } /* 島根 */
+.pref-33 { top: 68%; left: 42.5%; } /* 岡山 */
+.pref-34 { top: 69%; left: 40.5%; } /* 広島 */
+.pref-35 { top: 71.5%; left: 38%; } /* 山口 */
+.pref-36 { top: 74%; left: 43.7%; } /* 徳島 */
+.pref-37 { top: 71.8%; left: 43%; } /* 香川 */
+.pref-38 { top: 73.6%; left: 40.3%; } /* 愛媛 */
+.pref-39 { top: 76%; left: 41.7%; } /* 高知 */
+.pref-42 { top: 78.5%; left: 34.5%; } /* 長崎 */
+.pref-41 { top: 76%; left: 35%; } /* 佐賀 */
+
+.pref-43 { top: 80.8%; left: 36.5%; } /* 熊本 */
+.pref-44 { top: 77.5%; left: 37.8%; } /* 大分 */
+.pref-45 { top: 82.5%; left: 37.6%; } /* 宮崎 */
+.pref-46 { top: 86.5%; left: 36%; } /* 鹿児島 */
+.pref-47 { top: 90.6%; left: 31.5%; } /* 沖縄 */
+
+.pref-13 { top: 62.5%; left: 54.3%; } /* 東京 */
+.pref-26 { top: 64.7%; left: 45.5%; } /* 京都 */
+.pref-27 { top: 71%; left: 46.6%; } /* 大阪 */
+.pref-40 { top: 75.5%; left: 36.2%; } /* 福岡 */

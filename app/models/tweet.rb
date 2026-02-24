@@ -22,3 +22,7 @@ class Tweet < ApplicationRecord
   end
 end
 
+class Tweet < ApplicationRecord
+  # 保存の絶対条件として設定
+  validates :category, presence: true
+end

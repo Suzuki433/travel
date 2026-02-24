@@ -1,21 +1,19 @@
 <%= stylesheet_link_tag 'index', :media => "all" %>
 
 
-<h3>投稿を検索</h3>
-
-<div class ="search-container">
-  <div class ="field">
-    <%= form_tag({controller:"tweets",action:"search"}, method: :get) do %>
-      <%= text_field_tag :search %>
-      <%= submit_tag '検索する'  %>
-    <% end %>
-  </div>
+<div class="search-section">
+      <%= form_tag({controller:"tweets",action:"search"}, method: :get, class:"search-form") do %>
+        <%= text_field_tag :search, params[:search], placeholder: "投稿を検索", class: "search-input" %>
+        <%= button_tag type: 'submit', class: "search-btn" do %>
+          <i class="fa-solid fa-magnifying-glass"></i>
+        <% end %>
+      <% end %>
 </div>
 
 
 <div class="japan_map">
     <%= image_tag 'japan_map.png', alt: '日本地図' %>
-    <span class="area_btn area1" data-area="1">北海道</span>
+    <a href="tweets/matome/1" class="area_btn area1">北海道</a>
     <span class="area_btn area2" data-area="2">東北</span>
     <span class="area_btn area3" data-area="3">関東</span>
     <span class="area_btn area4" data-area="4">中部</span>
@@ -28,7 +26,6 @@
     <div class="pref_area">
         <div class="pref_list" data-list="1">
             <div data-id="1">北海道</div>
-            <div></div>
         </div>
 
         <div class="pref_list" data-list="2">
@@ -38,7 +35,6 @@
             <div data-id="5">秋田県</div>
             <div data-id="6">山形県</div>
             <div data-id="7">福島県</div>
-            <div></div>
         </div>
         
         <div class="pref_list" data-list="3">
@@ -49,7 +45,6 @@
             <div data-id="12">千葉県</div>
             <div data-id="13">東京都</div>
             <div data-id="14">神奈川県</div>
-            <div></div>
         </div>
         
         <div class="pref_list" data-list="4">
@@ -62,7 +57,6 @@
             <div data-id="21">岐阜県</div>
             <div data-id="22">静岡県</div>
             <div data-id="23">愛知県</div>
-            <div></div>
         </div>
         
         <div class="pref_list" data-list="5">
@@ -73,7 +67,6 @@
             <div data-id="28">兵庫県</div>
             <div data-id="29">奈良県</div>
             <div data-id="30">和歌山県</div>
-            <div></div>
         </div>
         
         <div class="pref_list" data-list="6">
@@ -82,7 +75,6 @@
             <div data-id="33">岡山県</div>
             <div data-id="34">広島県</div>
             <div data-id="35">山口県</div>
-            <div></div>
         </div>
 
         <div class="pref_list" data-list="7">
@@ -90,7 +82,6 @@
             <div data-id="37">香川県</div>
             <div data-id="38">愛媛県</div>
             <div data-id="39">高知県</div>
-            <div></div>
         </div>
         
         <div class="pref_list" data-list="8">
@@ -107,39 +98,56 @@
 </div>
 
 
-<h3>投稿一覧</h3>
+<div class="section-title"><h1>投稿一覧</h1></div>
 
 <div class="tweets-container">
   <% @tweets.each do |t| %>
 
+    <div class="tweet-card">
+      <%= link_to "", tweet_path(t.id), class: "card-overlay-link" %>
+      <div class="tweet-image">
+        <% if t.image.attached? %>
+          <%= image_tag t.image, size: '250x200'%>
+        <% end %>
+      </div>
 
-    <div class="tweet">
-      <% if t.image.attached? %>
-        <%= image_tag t.image, size: '250x200'%>
-      <% end %>
-      <% if t.user.image.attached? %>
-        <%= image_tag  t.user.image, size: '50x50'%>
-      <% end %>
-      <%= link_to t.user.name, user_path(t.user.id) %>
-      <%= t.title %>
-      
+      <div class="tweet-title">
+        <%= t.title %>
+      </div>
 
-      <% if user_signed_in? %>
-        <% if current_user.already_liked?(t) %>
-          <%= link_to tweet_like_path(id: t.id, tweet_id: t.id), data: { turbo_method: :delete } do %>
-            <i class="fas fa-heart"></i><%= t.likes.count %>
+      <div class="tweet-category">
+        <i class="fas fa-map-marker-alt"></i> <%# マップピンのアイコン（Font Awesome使用時） %></i>
+        <%= link_to Tweet.prefecture_name(t.category), tweet_matome_path(t.category) %>
+      </div>
+
+      <div class="tweet-user">
+        <div class="tweet-user-image">
+          <% if t.user.image.attached? %>
+            <%= link_to user_path(t.user.id) do %>
+              <%= image_tag  t.user.image, size: '50x50', class:"logo-image"%>
+            <% end %>
           <% end %>
-        <% else %>
-          <%= link_to tweet_likes_path(id: t.id, tweet_id: t.id), data: { turbo_method: :post }  do %>
+        </div>
+        <div class="tweet-user-name">
+          <%= link_to t.user.name, user_path(t.user.id) %>
+        </div>
+      </div>
+      
+      <div class="tweet-action">
+          <% if user_signed_in? %>
+            <% if current_user.already_liked?(t) %>
+              <%= link_to tweet_like_path(id: t.id, tweet_id: t.id), data: { turbo_method: :delete } do %>
+                <i class="fas fa-heart"></i><%= t.likes.count %>
+              <% end %>
+            <% else %>
+              <%= link_to tweet_likes_path(id: t.id, tweet_id: t.id), data: { turbo_method: :post }  do %>
+                <i class="far fa-heart"></i><%= t.likes.count %>
+              <% end %>
+            <% end %>
+          <% else %>
             <i class="far fa-heart"></i><%= t.likes.count %>
           <% end %>
-        <% end %>
-      <% else %>
-        <i class="far fa-heart"></i><%= t.likes.count %>
-      <% end %>
-
-      <%= link_to "詳細へ", tweet_path(t.id) %> 
-
-    </div>
+      </div>
+    </div> 
   <% end %>
 </div>

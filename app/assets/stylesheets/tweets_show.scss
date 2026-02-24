@@ -1,0 +1,200 @@
+.show-container {
+max-width: 1100px; /* 横並びにするため、少し幅を広げます */
+margin: 40px auto;
+padding: 40px;
+border-radius: 10px;
+}
+
+.show-flex-wrapper {
+display: flex;
+justify-content: center; 
+gap: 100px; /* 左右のカラムの間の隙間 */
+align-items: flex-start;
+width: 100%;
+margin: 0 auto;
+}
+
+.show-image {
+    text-align: center;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.show-image img {
+    width: 100%;       /* 横幅をコンテナいっぱいに広げる（size指定を上書き） */
+    max-width: 600px;  /* 広がりすぎ防止 */
+    height: auto;
+    border-radius: 8px;
+    background-color: #fff;
+    padding: 10px;     /* ポラロイド写真のような余白 */
+    border: 1px solid #ddd;
+}
+
+/* 左カラム：写真（約55%の幅） */
+.show-left-column {
+flex: 0 0 55%;
+}
+
+.show-image img {
+width: 100%;
+height: auto;
+border-radius: 5px;
+box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+
+/* 右カラム：文章（約45%の幅） */
+.show-right-column {
+flex: 1;
+}
+
+/* 投稿タイトル */
+.show-title {
+display: flex;
+align-items: baseline;
+gap: 15px;
+margin-bottom: 20px;
+font-size: 1.8rem;
+margin: 0;
+font-weight: bold; 
+}
+
+
+.show-category {
+    display: flex;
+    align-items: center;
+    gap: 5px;             /* アイコンと文字の間隔 */
+    font-size: 0.85rem;    /* 少し小さめに */
+    color: #666;          /* グレー系の色で落ち着かせる */
+    margin-bottom: 5px;        /* 上下に少し余白 */
+    background-color: #f0f0f0; /* 薄いグレーの背景 */
+    padding: 2px 8px;
+    border-radius: 15px;  /* タグ風の丸み */
+    width: fit-content;   /* 文字の長さに合わせる */
+}
+.show-category i {
+  color: #ff6b6b;       /* ピンの色を赤系にする例 */
+}
+
+.show-category a {
+    color: black;
+    text-decoration: none;
+}
+
+.show-category a:hover {
+    color: #000000 ;
+    text-decoration: underline ;
+}
+
+.show-region {
+    color: #888;
+    font-size: 1rem; 
+}
+
+.show-user {
+display: flex;
+align-items: center;
+gap: 15px;
+margin: 5px 0 0 0;
+}
+
+.show-user-image img {
+    width: 40px; 
+    height: 40px; 
+    border-radius: 
+    50%; 
+    object-fit: cover; 
+}
+
+.show-user-name a {
+    text-decoration: none; 
+    color: #333;  
+    font-size: 1rem; 
+}
+
+.show-user-name a:hover {
+    color: #000000 ;
+    text-decoration: underline ;
+}
+
+.show-time { 
+    color: #999; 
+    font-size: 0.9rem; 
+    margin-top: 0; 
+    text-align: right;
+}
+
+.show-body {
+line-height: 1.8;
+color: #444;
+padding-top: 20px;
+border-top: 1px dashed #ccc; /* 説明文の上の点線 */
+margin-bottom: 30px;
+min-height: 200px; /* 文章が短くても形を保つ */
+}
+
+.show-edit {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+    padding-bottom: 10px;
+    color: #888888;
+    margin-top: 40px;   
+    font-size: 0.9rem;
+}
+
+.show-edit a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.2s;
+}
+
+.show-edit a:hover {
+    color:#000000;
+    text-decoration: underline ;
+}
+
+
+
+/* 下部のボタンエリア（いいね、詳細など） */
+.show-action {
+    display: flex;
+    gap: 20px;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 12px;
+    font-size: 0.9rem;
+}
+
+.like-action {
+    display: flex;
+    gap: 20px;
+    color: #888888;
+    padding-top: 12px;
+    font-size: 0.9rem;
+}
+
+.like-action a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.2s;
+}
+
+.like-action a:hover {
+    color: #ffa5f3; /* 青色に光る */
+}
+
+.liked-user {
+    display: flex;
+    gap: 20px;
+    color: #000000;
+    font-size: 0.9rem;
+}
+.liked-user a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.2s;
+}
+
+.liked-user a:hover {
+    color:#000000
+}

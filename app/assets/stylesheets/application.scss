@@ -22,8 +22,233 @@
 body {
   font-family: "Hiragino Kaku Gothic Pro", "ヒラギノ角ゴ Pro W3", "メイリオ",
     Meiryo, "ＭＳ Ｐゴシック", sans-serif;
-  background-color: #fff8de;
+  background-color: #FEFFEA;
   background-size: cover;
+}
+
+.search-section {
+    margin: 40px 0;
+    width: 100%;
+    display: flex;
+    justify-content: center; 
+}
+
+.search-form {
+    display: flex;
+    justify-content: center; /* 中央に集める */
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    /* 右側のボタン(80px)と隙間(10px)の合計分、左に余白を作って入力欄を中央へ押し戻す */
+    box-sizing: border-box; /* 余白を含めた幅計算を正しくする */
+    margin: 20px;
+}
+
+.search-input {
+    /* 重要なポイント：flex-growを0にして、勝手に広がらないようにします */
+    flex: 0 0 450px;
+    width: 450px;
+    height: 45px;
+    padding: 0 15px;
+    border: none;
+    background-color: #f0f0f0;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 20px;
+    vertical-align: middle;
+}
+
+.search-btn{
+    flex:  0 0 55px;
+    width: 55px;
+    height: 40px;
+    padding: 0 15px;
+    border: none;
+    background-color: #dcdcdc;
+    border-radius: 5px;
+    font-size: 20px;
+    box-sizing: border-box;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+.tweets-container {
+    display: flex;           /* 横並びにする */
+    flex-wrap: wrap;        /* 画面端で自動改行する */
+    justify-content: flex-start; /* 中央寄せ（または space-between） */
+    gap: 20px;              /* カード同士の隙間（便利！） */
+    width: 95%;             /* 全体の幅を広げる */
+    max-width: 1200px;      /* 広がりすぎ防止 */
+    margin: 30px auto;      /* 上下に余白 */
+}
+
+.tweet-card {
+    position: relative;
+    text-decoration: none;
+    color: inherit; /* 中の文字色を引き継ぐ */
+    background-color: #ebebeb; /* ご希望の淡いグレー */
+    /* 3枚並べるための計算（100% ÷ 3 - 隙間分） */
+    width: calc(33.333% - 20px); 
+    box-sizing: border-box;    /* 枠線や余白を含めたサイズ計算 */
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;    /* カード内を上から下に並べる */
+    padding: 20px;
+}
+
+/* 3. スマホ対応：1列（または2列）に切り替える */
+@media screen and (max-width: 768px) {
+    .tweet-card {
+        width: calc(50% - 20px); /* タブレットでは2枚 */
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .tweet-card {
+        width: 100%;             /* スマホでは1枚 */
+    }
+}
+
+/* カードにマウスを乗せた時に少し浮かせる */
+.tweet-card:hover {
+    transform: translateY(-5px);
+}
+
+/* 2. 透明なリンクをカードいっぱいに広げる */
+.card-overlay-link {
+    z-index: 1; /* 画像や文字より上に重ねる */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    cursor: default !important;
+}
+
+.tweet-image {
+  aspect-ratio: 4 / 3; /* 4:3のサイズを常にキープ。比率は size: '250x200' に合わせてもOK */
+  background-color: rgb(209, 209, 209);/* 画像がないときの色（さらに薄いグレーなど） */
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 400px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* 投稿内の画像（もしあれば） */
+.tweet-image img {
+    width: 100%;
+    max-height: 400px;
+    height: 100%;
+    object-fit: cover; /* 画像の比率を保ちつつ枠に収める */
+    border-radius: 10px;
+}
+
+.tweet-title {
+    color: #444444;
+    line-height: 1.6;
+    margin-bottom: 0px;
+    font-size: 1.3rem;
+    word-wrap: break-word; /* 長い英単語などで枠を壊さないように */
+    font-weight: bold;
+}
+
+.tweet-category {
+  display: flex;
+  align-items: center;
+  gap: 5px;             /* アイコンと文字の間隔 */
+  font-size: 0.85rem;    /* 少し小さめに */
+  color: #666;          /* グレー系の色で落ち着かせる */
+  margin-bottom: 5px;        /* 上下に少し余白 */
+  background-color: #f0f0f0; /* 薄いグレーの背景 */
+  padding: 2px 8px;
+  border-radius: 15px;  /* タグ風の丸み */
+  width: fit-content;   /* 文字の長さに合わせる */
+}
+
+/* アイコンの色を少し変えるとおしゃれです */
+.tweet-category i {
+  color: #ff6b6b;       /* ピンの色を赤系にする例 */
+}
+
+.tweet-category a {
+    color: black;
+    text-decoration: none;
+}
+
+.tweet-category a:hover {
+    color: #000000 ;
+    text-decoration: underline ;
+}
+
+.tweet-user {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    margin-top: 5px;
+}
+
+/* プロフィール画像を包む箱の設定 */
+.tweet-user-image {
+    width: 40px;  /* 表示したいサイズに合わせる */
+    height: 40px;
+    overflow: hidden; /* 枠からはみ出た部分を隠す */
+    margin-right: 10px; /* 名前との間の隙間 */
+}
+
+/* 中にある画像自体の設定 */
+.tweet-user-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 画像が歪まないように中央で切り取る */
+    border-radius: 50%; /* これで正円になります */
+}
+
+.tweet-user-name {
+    color: #333333;
+    font-size: 1rem;
+}
+
+/* ユーザー名のリンク（aタグ）を直接指定して黒くする */
+.tweet-user-name a {
+    color: #333333 ;
+    text-decoration: none ;
+}
+
+/* マウスを乗せた時（ホバー）の設定 */
+.tweet-user-name a:hover {
+    color: #000000 ;
+    text-decoration: underline ;
+}
+
+.tweet-action {
+    display: flex;
+    gap: 20px;
+    color: #888888;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 12px;
+    font-size: 0.9rem;
+}
+
+/* リンクの装飾を消す */
+.tweet-action a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.2s;
+}
+
+.tweet-action a:hover {
+    color: #ffa5f3; /* ピンク色に光る */
+}
+
+
+/* 3. いいねボタンやユーザーリンクを「透明リンク」より上に持ってくる */
+/* これをしないと、いいねボタンが押せなくなります */
+.tweet-user a,
+.tweet-action a,
+.tweet-category a {
+    position: relative;
+    z-index: 2; /* 透明リンク（z-index: 1）よりも上に配置 */
 }
 
 header {
@@ -43,6 +268,7 @@ header a {
 header h1 {
   color: white;
   margin-left: 20px;
+  margin-right: 20px;
 }
 
 .header-list {
@@ -52,11 +278,23 @@ header h1 {
 
 header ul {
   display: flex;
+  margin-right: 20px;
 }
 
 header li {
   list-style: none;
-  margin-right: 40px;
+  margin-right: 20px;
+}
+
+
+.head-container {
+    display: flex;
+}
+
+.link-list {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
 }
 
 footer {
@@ -69,4 +307,5 @@ footer {
   align-items: center;
   position: fixed;
   justify-content: flex-end;
+  z-index: 10; /* 透明リンク（z-index: 1）よりも上に配置 */
 }

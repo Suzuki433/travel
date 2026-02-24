@@ -1,0 +1,61 @@
+.section-title {
+    margin-left: 40px;
+    margin-top: 20px;
+}
+
+.small-section-title {
+    margin-left: 50px;
+    margin-top: 10px;
+}
+
+.user-like{
+    max-width: 1300px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.like-pref{
+    display: flex;
+    align-items: flex-start; /* 地方名とボタンの上端を揃える */
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+.like-pref-area {
+    flex: 0 0 175px; /* 地方名エリアの幅を固定して、ボタンの開始位置を揃える */
+    font-weight: bold;
+    font-size: 1.3rem;
+    padding-top: 10px;
+}
+
+.pref-all {
+    display: flex;
+    flex-wrap: wrap; /* 折り返しを許可 */
+    gap: 20px;       /* ボタン同士の隙間 */
+    flex: 1;         /* 残りの幅をすべて使う */
+}
+
+
+.pref{
+    flex: 0 0 100px;
+    display: block;        /* 幅いっぱいに広げる */
+    background-color: rgba(66, 100, 18, 0.598); /* ヘッダーと同じオリーブ色 */
+    text-decoration: none;
+    padding: 10px 0;       /* 上下の余白 */
+    border-radius: 10px;   /* 角丸 */
+    text-align: center;    /* ★文字を真ん中に置く */
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.pref a {
+    color:black;
+    font-size: 1rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.pref:hover {
+    background-color: rgba(33, 51, 6, 0.598);
+    transform: translateY(-2px);
+}

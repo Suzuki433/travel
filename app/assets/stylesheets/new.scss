@@ -1,10 +1,17 @@
+.post-title {
+  text-align: center;
+  margin-top: 50px;
+    font-size: 20px;
+  font-weight: bold;
+}
+
 .post-container {
-  margin: 50px auto;
+  margin: 30px auto;
   width: 50%;
-  border: solid #d3def1;
+  border: solid rgb(122, 157, 70);
   border-radius: 10px;
   text-align: center;
-  background-color: #d3def1;
+  background-color: rgba(76, 102, 41, 0.628);
 }
 .title {
   font-size: 32px;
